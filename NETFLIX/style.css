@@ -1,0 +1,496 @@
+@import url('https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap');
+
+/* ===== RESET / GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Martel Sans", sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== HERO SECTION ===== */
+.main {
+  background: url('asits/images/bg.jpg.jpg') center/cover no-repeat;
+  height: 100vh;
+  position: relative;
+}
+
+.box {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.crve-in {
+  height: 15vh;
+  width: 100%;
+  background: linear-gradient(to right, black, rgb(255, 0, 204), red, rgb(255, 0, 204), black);
+  position: absolute;
+  bottom: 0;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  z-index: 2;
+}
+
+.crve-out {
+  position: absolute;
+  height: 95%;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 0, blue, black 50%);
+  top: 10%;
+  border-top-left-radius: 45%;
+  border-top-right-radius: 45%;
+  z-index: 1;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 10;
+}
+
+nav img {
+  width: clamp(90px, 12vw, 130px);
+}
+
+nav button {
+  background-color: red;
+  color: #fff;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+nav button:hover {
+  background-color: #d00000;
+}
+
+/* ===== HERO TEXT ===== */
+.hero {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 100px);
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero .op {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+}
+
+.hero .op2 {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  margin-top: 10px;
+}
+
+.hero .op3 {
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  margin: 20px 0;
+  color: #ccc;
+}
+
+.typebtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.typebtn input {
+  padding: 12px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background-color: rgba(23,23,23,0.7);
+  color: white;
+  min-width: 280px;
+  width: clamp(250px, 50%, 400px);
+}
+
+.cta {
+  background-color: red;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cta:hover {
+  background-color: #d00000;
+}
+
+/* ===== TRENDING SECTION ===== */
+.trending {
+  padding: 60px 20px;
+  background-color: #000;
+}
+
+.trending h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  margin-left: 20px;
+}
+
+.trending-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0 20px 10px;
+}
+
+.trending-container::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 clamp(140px, 20vw, 180px);
+  position: relative;
+  border-radius: 10px;
+  overflow: visible;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+  width: 100%;
+  height: clamp(180px, 30vw, 250px);
+  border-radius: 8px;
+  margin-top: 18px;
+  object-fit: cover;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 0, 150, 0.2);
+}
+
+.rank {
+  position: absolute;
+  bottom: -20px;
+  left: 5px;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 10px black;
+}
+
+/* ===== REASONS SECTION ===== */
+.reasons2 {
+  max-width: 1300px;
+  margin: 80px auto;
+  padding: 0 30px;
+}
+
+.reasons2 h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.gpoo {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+/* ===== FIXED RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 1200px) {
+  .gpoo {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .gpoo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gpoo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card2 {
+  background: linear-gradient(135deg, #1a093a 0%, #0b0b24 100%);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  min-height: 200px;
+  box-shadow: 0 0 30px rgba(255, 0, 150, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden; /* prevents GIF overflow */
+}
+
+.card2:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 0, 150, 0.2);
+}
+
+.card2 h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.card2 p {
+  font-size: 15px;
+  color: #b3b3b3;
+}
+
+.card2 img {
+  width: 60px;
+  align-self: flex-end;
+  margin-top: 20px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+
+/* ===== FAQ SECTION ===== */
+.faqs {
+  background-color: #000;
+  padding: 60px 20px;
+}
+
+.faqs h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 30px;
+}
+
+.box007 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2d2d2d;
+  padding: 20px;
+  max-width: 800px;
+  margin: 10px auto;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  cursor: pointer;
+  transition: background 0.3s;
+  border-radius: 8px;
+}
+
+.box007:hover {
+  background-color: #414141;
+}
+
+.box007 svg {
+  filter: invert(1);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  max-width: 900px;
+  margin: 60px auto 40px;
+  text-align: left;
+  padding: 20px;
+}
+
+footer .question {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #ccc;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.footer-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-item a {
+  color: #b3b3b3;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-item a:hover {
+  color: white;
+}
+
+/* ===== SMALLER SCREENS ===== */
+@media (max-width: 768px) {
+  nav {
+    padding: 15px 25px;
+  }
+
+  .hero {
+    padding: 80px 15px;
+    height: auto;
+  }
+
+  .typebtn {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  footer {
+    text-align: center;
+  }
+
+  .crve-in {
+    height: 10vh;
+  }
+}
+/* ===== ULTRA SMALL SCREENS (178x284 px) ===== */
+@media (max-width: 300px) {
+  body {
+    font-size: 10px;
+    overflow-y: auto;
+  }
+
+  nav {
+    padding: 5px 10px;
+  }
+
+  nav img {
+    width: 60px;
+  }
+
+  nav button {
+    padding: 4px 8px;
+    font-size: 8px;
+  }
+
+  .main {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero {
+    padding: 20px 5px;
+    height: auto;
+    text-align: center;
+  }
+
+  .hero .op {
+    font-size: 1rem;
+  }
+
+  .hero .op2 {
+    font-size: 0.8rem;
+  }
+
+  .hero .op3 {
+    font-size: 0.7rem;
+  }
+
+  .typebtn {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .typebtn input {
+    width: 100%;
+    min-width: auto;
+    font-size: 0.7rem;
+    padding: 6px;
+  }
+
+  .cta {
+    font-size: 0.7rem;
+    padding: 6px 10px;
+  }
+
+  .trending h2,
+  .reasons2 h2,
+  .faqs h2 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .card img {
+    height: 100px;
+  }
+
+  .rank {
+    font-size: 1.2rem;
+    bottom: -10px;
+  }
+
+  .gpoo {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .card2 {
+    padding: 10px;
+    min-height: 100px;
+  }
+
+  .card2 h3 {
+    font-size: 0.8rem;
+  }
+
+  .card2 p {
+    font-size: 0.7rem;
+  }
+
+  .card2 img {
+    width: 30px;
+  }
+
+  .box007 {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+  footer {
+    font-size: 0.7rem;
+    padding: 10px;
+  }
+
+  .footer-item a {
+    font-size: 0.6rem;
+  }
+
+  /* Hide curved backgrounds (too heavy visually) */
+  .crve-in,
+  .crve-out {
+    display: none;
+  }
+}
